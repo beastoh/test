@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 2 - 영어 학습 페이지</title>
+    <style>
+        body {
+            font-family: 'Malgun Gothic', sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+            text-align: center;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        audio {
+            width: 100%;
+            margin: 20px 0;
+        }
+        .btn-toggle {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-weight: bold;
+        }
+        .btn-toggle:hover {
+            background-color: #0056b3;
+        }
+        .script-box {
+            margin-top: 30px;
+            text-align: left;
+            line-height: 1.8;
+            font-size: 18px;
+            min-height: 200px;
+        }
+        /* 처음에 한국어는 숨김 처리 */
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🎧 Day 2. A Chance Encounter over Coffee</h2>
+    
+    <!-- 오디오 플레이어 ("Day2 영어.mp3" 파일과 같은 폴더에 둘 경우) -->
+    <audio controls>
+        <source src="Day2 영어.mp3" type="audio/mpeg">
+        브라우저가 오디오 태그를 지원하지 않습니다.
+    </audio>
+
+    <br>
+    <!-- 언어 전환 버튼 -->
+    <button class="btn-toggle" onclick="toggleLanguage()">한글 번역 보기</button>
+
+    <!-- 스크립트 영역 -->
+    <div class="script-box">
+        <!-- 영어 스크립트 -->
+        <div id="en-script">
+            You’ll never guess what happened to me today. I was waiting in line at a cafe, struggling to decide what to order, when the person behind me noticed and said, “You can’t go wrong with the signature menu, it’s what they’re famous for. Why don’t you give it a try?”<br><br>
+            “That sounds like a good choice, thanks.” We started talking, and it turns out we’re from the same city. Even crazier, she lives in the building right next to mine!<br><br>
+            The conversation flowed so easily that I completely lost track of time. “Goodness, I need to bring this to my husband, he’s probably wondering where I am. It’s been great chatting with you. I hope we run into each other again.”<br><br>
+            Who knew that picking up coffee would lead to meeting a new friend?
+        </div>
+
+        <!-- 한국어 스크립트 (처음엔 숨겨짐) -->
+        <div id="ko-script" class="hidden">
+            오늘 저에게 무슨 일이 있었는지 절대 맞히지 못하실 거예요. 카페에서 줄을 서서 무엇을 주문할지 고민하고 있었는데, 제 뒤에 서 있던 분이 눈치를 채고 말씀하셨죠. “시그니처 메뉴를 고르면 실패하지 않을 거예요. 이곳의 대표 메뉴거든요. 한번 시도해 보는 건 어때요?”<br><br>
+            “좋은 선택 같네요, 감사합니다.” 우리는 이야기를 나누기 시작했고, 알고 보니 같은 도시 출신이더라고요. 더 대박인 건, 그분이 바로 제 옆 건물에 살고 계신다는 거예요!<br><br>
+            대화가 너무 자연스럽게 이어져서 시간 가는 줄도 완전히 몰랐어요. “어머나, 이것을 남편에게 가져다줘야 해요. 제가 어디 있는지 궁금해하고 있을 거예요. 이야기 나눠서 정말 즐거웠습니다. 우리 다음에 또 우연히 만나면 좋겠네요.”<br><br>
+            커피 한 잔 사러 갔다가 새로운 친구를 만나게 될 줄 누가 알았겠어요?
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleLanguage() {
+        const enScript = document.getElementById('en-script');
+        const koScript = document.getElementById('ko-script');
+        const button = document.querySelector('.btn-toggle');
+
+        if (koScript.classList.contains('hidden')) {
+            // 한글 보이기, 영어 숨기기
+            koScript.classList.remove('hidden');
+            enScript.classList.add('hidden');
+            button.textContent = '영어 스크립트 보기';
+        } else {
+            // 영어 보이기, 한글 숨기기
+            koScript.classList.add('hidden');
+            enScript.classList.remove('hidden');
+            button.textContent = '한글 번역 보기';
+        }
+    }
+</script>
+
+</body>
+</html>
